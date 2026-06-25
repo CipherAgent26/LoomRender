@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyd
+build/
+dist/
+*.exe
+*.spec
+cartoon_na_du_config.json
+.part.mp4
