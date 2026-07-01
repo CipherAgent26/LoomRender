@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "id": "loomcut-2026-06-04-seriesX-s01e07",
+  "source": { "video": "raw/s01e07.mp4", "srt": "raw/s01e07.srt",
+              "asr": { "enabled": false } },
+  "target": { "aspect": "9:16", "resolution": "1080x1920", "fps": 30,
+              "container": "mp4", "vcodec": "h264", "acodec": "aac" },
+  "candidates": [
+    { "id": "c001", "t": "00:24:12.000", "signals": ["silence","scene"], "score": 0.93,
+      "context": "scene fade + 1.4s silence" },
+    { "id": "c002", "t": "00:50:02.000", "signals": ["silence"], "score": 0.88,
+      "context": "end of episode" }
+  ],
+  "defaults": {
+    "overlays": [
+      { "type": "banner", "asset": "brand/logo.png",
+        "position": { "anchor": "top-center", "dx": 0, "dy": 32 },
+        "from": 0, "to": "end", "opacity": 0.9 }
+    ],
+    "ad_policy": {
+      "mode": "interval", "asset_pool": ["ads/promo_a.mp4", "ads/promo_b.mp4"],
+      "every_minutes": 8, "snap": true, "rotate": true
+    },
+    "reframe": { "mode": "blur-pad" },
+    "speed": 1.0
+  },
+  "episodes": [
+    {
+      "id": "EP1", "title": "ตอนที่ 1",
+      "parts": [
+        { "id": "EP1-P1",
+          "in":  { "t": "00:00:00.000" },
+          "out": { "snap_to": "c001" },
+          "ads": [ { "asset": "ads/promo_a.mp4", "at": "end" } ] }
+      ]
+    },
+    {
+      "id": "EP2", "title": "ตอนที่ 2",
+      "parts": [
+        { "id": "EP2-P1",
+          "in":  { "snap_to": "c001" },
+          "out": { "snap_to": "c002" },
+          "ads": [ { "asset": "ads/promo_b.mp4", "at": "end" } ] }
+      ]
+    }
+  ],
+  "meta": { "planner": "loomcut-planner@1.0", "notes": "split at single mid fade" }
+}

@@ -1,0 +1,33 @@
+name: Rust Engine
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'engine/loomd/**'
+      - '.github/workflows/rust-engine.yml'
+  pull_request:
+    paths:
+      - 'engine/loomd/**'
+      - '.github/workflows/rust-engine.yml'
+
+jobs:
+  test:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: engine/loomd
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Format check
+        run: cargo fmt --check
+
+      - name: Test
+        run: cargo test
