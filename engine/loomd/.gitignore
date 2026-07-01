@@ -1,0 +1,4 @@
+/target
+/out
+examples/out/
+examples/raw/*.mp4

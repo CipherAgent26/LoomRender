@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "id": "loomcut-smoke-test",
+  "source": { "video": "examples/raw/test.mp4" },
+  "target": { "aspect": "9:16", "resolution": "1080x1920", "fps": 30, "container": "mp4" },
+  "candidates": [
+    { "id": "mid", "t": "00:00:05.000", "signals": ["silence"], "score": 0.9 }
+  ],
+  "episodes": [
+    { "id": "EP1", "parts": [
+      { "id": "EP1-P1", "in": { "t": 0, "manual": true }, "out": { "snap_to": "mid" } } ] },
+    { "id": "EP2", "parts": [
+      { "id": "EP2-P1", "in": { "snap_to": "mid" }, "out": { "t": "end" } } ] }
+  ]
+}
